@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #c8ffc8;
+  --accent: #00ff9d;
+  --dim: #3d5c45;
+  --crt-glow: rgba(0, 255, 157, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jetbrains);
+  --font-mono: var(--font-jetbrains);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* CRT scanlines + vignette */
+.crt-root {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+}
+
+.crt-root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.18) 0px,
+    rgba(0, 0, 0, 0.18) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  mix-blend-mode: multiply;
+}
+
+.crt-root::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 51;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+.phosphor-text {
+  text-shadow: 0 0 2px var(--crt-glow), 0 0 12px var(--crt-glow);
+}
+
+/* Heavier, smoother glyph stack for Banner rows */
+.phosphor-text--bold {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-shadow:
+    0 0 1px var(--crt-glow),
+    0 0 14px var(--crt-glow),
+    0.6px 0 0 currentColor,
+    -0.6px 0 0 currentColor,
+    0 0.6px 0 currentColor;
+}
+
+/* FIGlet Banner output: monospace block letters built from ASCII glyphs */
+.ascii-pre {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: clamp(9px, min(2.35vmin, 2.85vw), 17px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+  margin: 0;
+  overflow: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ascii-pre--interim {
+  opacity: 0.48;
+  font-size: clamp(8px, min(2vmin, 2.4vw), 14px);
+}
+
+.ascii-line {
+  will-change: opacity, transform, filter;
+}
+
+.ascii-stage {
+  /* Visual origin at viewport center (flex parent centers this column) */
+  transform-origin: center center;
+}
